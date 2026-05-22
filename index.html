@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="main-html">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر العالم الآمن | Global Safe Market</title>
+<style>
+/* تعريف الألوان المريحة للعين والمتغيرات البرمجية */
+:root {
+--bg-color: #f4f7f6; /* خلفية رمادية ناعمة ومريحة */
+--primary-color: #2c3e50; /* كحلي داكن مريح للنصوص والعناوين */
+--accent-color: #16a085; /* أخضر تركواز هادئ للأزرار والتفاعل */
+--card-bg: #ffffff; /* خلفية بيضاء ناصعة للبطاقات */
+--text-color: #34495e; /* لون النص الأساسي */
+}
+
+/* إعدادات التنسيق العام لجعل الواجهة كبيرة وسهلة التصفح */
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background-color: var(--bg-color);
+color: var(--text-color);
+margin: 0;
+padding: 0;
+font-size: 18px; /* تكبير الخط الافتراضي لراحة العين */
+}
+
+/* شريط التنقل العلوي */
+header {
+background-color: var(--primary-color);
+color: white;
+padding: 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 { margin: 0; font-size: 28px; }
+
+/* أزرار التحكم باللغة والمكافآت */
+.controls { display: flex; gap: 15px; align-items: center; }
+
+.btn {
+background-color: var(--accent-color);
+color: white;
+border: none;
+padding: 12px 24px;
+font-size: 16px;
+cursor: pointer;
+border-radius: 8px;
+font-weight: bold;
+transition: 0.3s;
+}
+.btn:hover { opacity: 0.9; transform: scale(1.05); }
+
+/* لوحة نقاط بقاء المستخدم لزيادة التفاعل */
+.points-box {
+background-color: #e67e22;
+color: white;
+padding: 10px 20px;
+border-radius: 8px;
+font-weight: bold;
+}
+
+/* الحاوية الرئيسية للمحتوى */
+.container {
+max-width: 1200px;
+margin: 30px auto;
+padding: 0 20px;
+}
+
+/* مساحة مخصصة للإعلانات النظيفة والمراقبة برمجياً */
+.ad-space {
+background-color: #ebeef0;
+border: 2px dashed #bdc3c7;
+border-radius: 8px;
+text-align: center;
+padding: 20px;
+margin-bottom: 30px;
+color: #7f8c8d;
+font-size: 16px;
+}
+
+/* شبكة عرض المنتجات - كبيرة وواضحة */
+.products-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 30px;
+}
+
+/* بطاقة المنتج */
+.product-card {
+background-color: var(--card-bg);
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+transition: 0.3s;
+display: flex;
+flex-direction: column;
+}
+.product-card:hover { transform: translateY(-5px); }
+
+.product-img {
+background-color: #ecf0f1;
+height: 200px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: #bdc3c7;
+font-size: 48px;
+}
+
+.product-info { padding: 20px; flex-grow: 1; }
+.product-info h3 { margin: 0 0 10px 0; font-size: 22px; }
+.product-info .price { color: var(--accent-color); font-weight: bold; font-size: 20px; margin-bottom: 15px; }
+
+/* نموذج إدخال آمن لإضافة منتج جديد للبيع */
+.sell-form-section {
+background-color: var(--card-bg);
+padding: 30px;
+border-radius: 12px;
+box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+margin-bottom: 40px;
+}
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+.form-group input {
+width: 100%;
+padding: 12px;
+border: 1px solid #bdc3c7;
+border-radius: 6px;
+font-size: 16px;
+box-sizing: border-box;
+}
+</style>
+</head>
+<body>
+
+<!-- رأس الصفحة مع ميزة تبديل اللغة وعداد النقاط -->
+<header>
+<h1 id="site-title">متجر العالم الآمن</h1>
+<div class="controls">
+<div class="points-box">
+<span id="points-text">نقاط المكافأة الإضافية:</span>
+<span id="user-points">0</span>
+</div>
+<button class="btn" onclick="toggleLanguage()" id="lang-btn">English</button>
+</div>
+</header>
+
+<div class="container">
+
+<!-- مساحة إعلانية خاضعة للرقابة -->
+<div class="ad-space" id="ad-text">
+مساحة إعلانية آمنة ونظيفة (تدر عليك أرباحاً بناءً على فترة بقاء الزوار)
+</div>
+
+<!-- قسم إضافة منتج جديد للبيع -->
+<section class="sell-form-section">
+<h2 id="form-title">إضافة منتج للبيع</h2>
+<form onsubmit="addNewProduct(event)">
+<div class="form-group">
+<label id="lbl-title" for="prod-title">اسم المنتج:</label>
+<input type="text" id="prod-title" required placeholder="مثال: هاتف ذكي">
+</div>
+<div class="form-group">
+<label id="lbl-price" for="prod-price">السعر ($):</label>
+<input type="number" id="prod-price" required placeholder="مثال: 150">
+</div>
+<button type="submit" class="btn" id="submit-btn">انشر منتجك الآن</button>
+</form>
+</section>
+
+<!-- سوق المنتجات المفتوح -->
+<h2 id="market-title">المنتجات المعروضة حديثاً</h2>
+<div class="products-grid" id="products-container">
+<!-- سيتم توليد المنتجات هنا برمجياً -->
+</div>
+
+</div>
+
+<script>
+// برمجيات الترجمة (العربية والانجليزية)
+const translations = {
+ar: {
+title: "متجر العالم الآمن", langBtn: "English", points: "نقاط المكافأة الإضافية: ",
+ad: "مساحة إعلانية آمنة ونظيفة (تدر عليك أرباحاً بناءً على فترة بقاء الزوار)",
+formTitle: "إضافة منتج للبيع", lblTitle: "اسم المنتج:", lblPrice: "السعر ($):",
+submitBtn: "انشر منتجك الآن", marketTitle: "المنتجات المعروضة حديثاً", buyBtn: "شراء الآن"
+},
+en: {
+title: "Global Safe Market", langBtn: "العربية", points: "Reward Points: ",
+ad: "Safe & Clean Advertisement Space (Earn profit based on user retention)",
+formTitle: "List a Product for Sale", lblTitle: "Product Name:", lblPrice: "Price ($):",
+submitBtn: "Publish Product Now", marketTitle: "Newly Featured Products", buyBtn: "Buy Now"
+}
+};
+
+let currentLang = 'ar';
+let points = 0;
+
+// ميزة برمجية: زيادة النقاط كلما بقي المستخدم في الموقع (Engagement)
+setInterval(() => {
+points += 5;
+document.getElementById('user-points').innerText = points;
+}, 3000); // تزيد 5 نقاط كل 3 ثوانٍ لتشجيع الزائر على البقاء
+
+// دالة تبديل لغة الموقع برمجياً
+function toggleLanguage() {
+const html = document.getElementById('main-html');
+currentLang = currentLang === 'ar' ? 'en' : 'ar';
+
+html.setAttribute('lang', currentLang);
+html.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+document.getElementById('site-title').innerText = translations[currentLang].title;
+document.getElementById('lang-btn').innerText = translations[currentLang].langBtn;
+document.getElementById('points-text').innerText = translations[currentLang].points;
+document.getElementById('ad-text').innerText = translations[currentLang].ad;
+document.getElementById('form-title').innerText = translations[currentLang].formTitle;
+document.getElementById('lbl-title').innerText = translations[currentLang].lblTitle;
+document.getElementById('lbl-price').innerText = translations[currentLang].lblPrice;
+document.getElementById('submit-btn').innerText = translations[currentLang].submitBtn;
+document.getElementById('market-title').innerText = translations[currentLang].marketTitle;
+
+renderProducts();
+}
+
+// بيانات المنتجات الافتراضية
+const products = [
+{ id: 1, nameAr: "سماعات لاسلكية مريحة", nameEn: "Comfortable Wireless Headphones", price: 49 },
+{ id: 2, nameAr: "ساعة ذكية رياضية", nameEn: "Sport Smart Watch", price: 99 }
+];
+
+// تنظيف البيانات برمجياً لمنع الاختراق وحقن الأكواد (XSS Security)
+function sanitizeInput(text) {
+const element = document.createElement('div');
+element.innerText = text;
+return element.innerHTML;
+}
+
+// عرض المنتجات في الواجهة
+function renderProducts() {
+const container = document.getElementById('products-container');
+container.innerHTML = '';
+
+products.forEach(prod => {
+const name = currentLang === 'ar' ? prod.nameAr : prod.nameEn;
+const buyText = translations[currentLang].buyBtn;
+
+container.innerHTML += `
+<div class="product-card">
+<div class="product-img">📦</div>
+<div class="product-info">
+<h3>${name}</h3>
+<div class="price">$${prod.price}</div>
+<button class="btn">${buyText}</button>
+</div>
+</div>
+`;
+});
+}
+
+// دالة إضافة منتج جديد بأمان
+function addNewProduct(event) {
+event.preventDefault();
+const titleInput = document.getElementById('prod-title').value;
+const priceInput = document.getElementById('prod-price').value;
+
+// حماية برمجية ضد التهكير وحقن الأكواد الخبيثة
+const safeTitle = sanitizeInput(titleInput);
+const safePrice = parseFloat(priceInput);
+
+if(safeTitle && safePrice) {
+products.push({
+id: products.length + 1,
+nameAr: safeTitle,
+nameEn: safeTitle, // في التطبيق الحقيقي يتم ربطه بمترجم آلية
+price: safePrice
+});
+renderProducts();
+
+// إعادة تهيئة الحقول
+document.getElementById('prod-title').value = '';
+document.getElementById('prod-price').value = '';
+}
+}
+
+// تشغيل العرض الأولي عند تحميل الصفحة
+renderProducts();
+</script>
+</body>
+</html>
